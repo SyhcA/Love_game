@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://da6pk2epxb821"]
+
+[ext_resource type="PackedScene" uid="uid://c5lwsdnr2alua" path="res://Assets/Plyers/players.tscn" id="1_uaa6d"]
+
+[node name="Main" type="Node2D" unique_id=1662775816]
+y_sort_enabled = true
+
+[node name="Players" parent="." unique_id=1106573404 instance=ExtResource("1_uaa6d")]
+position = Vector2(0, -16)
