@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://c5lwsdnr2alua"]
 
 [ext_resource type="Script" uid="uid://dnudq6wiefqqh" path="res://Scripts/players_move.gd" id="1_wkf0v"]
+[ext_resource type="Texture2D" uid="uid://bnl3b3bbe4iy8" path="res://Assets/Plyers/Ira_standing.png" id="2_ddebn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_on8wo"]
 size = Vector2(16, 12)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wkf0v"]
-size = Vector2(24, 32)
 
 [node name="Players" type="CharacterBody2D" unique_id=1106573404]
 script = ExtResource("1_wkf0v")
@@ -16,5 +14,5 @@ position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_on8wo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2066592559]
-position = Vector2(0, -16)
-texture = SubResource("PlaceholderTexture2D_wkf0v")
+position = Vector2(-2, -30)
+texture = ExtResource("2_ddebn")

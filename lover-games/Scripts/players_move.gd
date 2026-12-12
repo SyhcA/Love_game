@@ -12,5 +12,10 @@ func _physics_process(_delta):
 	direction = direction.normalized()
 
 	velocity = direction * speed
+
 	move_and_slide()
-# Git test: проверка сохранения изменений
+
+	# Отталкивание от объектов
+	if get_slide_collision_count() > 0:
+		var collision = get_slide_collision(0)
+		velocity = velocity.bounce(collision.get_normal())
