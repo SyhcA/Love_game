@@ -1,40 +1,80 @@
 [gd_scene format=3 uid="uid://c5lwsdnr2alua"]
 
 [ext_resource type="Script" uid="uid://dnudq6wiefqqh" path="res://Scripts/players_move.gd" id="1_wkf0v"]
+[ext_resource type="Texture2D" uid="uid://chq3udwy5o6ut" path="res://Assets/Plyers/Animations/walk_left_128x48.png" id="2_ddbgv"]
 [ext_resource type="Texture2D" uid="uid://c7ymtu4wy4jkj" path="res://Assets/Plyers/Animations/idle_breathing_96x48.png" id="2_ddebn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_on8wo"]
 size = Vector2(16, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ddbgv"]
+atlas = ExtResource("2_ddbgv")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fspw"]
+atlas = ExtResource("2_ddbgv")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8wcy"]
+atlas = ExtResource("2_ddbgv")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itqyi"]
+atlas = ExtResource("2_ddbgv")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fw3ym"]
 atlas = ExtResource("2_ddebn")
 region = Rect2(0, 0, 32, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8fspw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvtd3"]
 atlas = ExtResource("2_ddebn")
 region = Rect2(32, 0, 32, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fw3ym"]
 animations = [{
 "frames": [{
-"duration": 3.0,
+"duration": 1.5,
 "texture": SubResource("AtlasTexture_ddbgv")
 }, {
-"duration": 3.0,
+"duration": 1.5,
 "texture": SubResource("AtlasTexture_8fspw")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_t8wcy")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_itqyi")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 3.0
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_fw3ym")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_gvtd3")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 4.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation_1",
+"speed": 5.0
 }]
 
 [node name="Players" type="CharacterBody2D" unique_id=1106573404]
 script = ExtResource("1_wkf0v")
+speed = 115.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=581280777]
 position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_on8wo")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=275664823]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=530580109]
 sprite_frames = SubResource("SpriteFrames_fw3ym")
 autoplay = "default"
