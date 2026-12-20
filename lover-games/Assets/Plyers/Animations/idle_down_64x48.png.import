@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnl3b3bbe4iy8"
-path="res://.godot/imported/Ira_standing.png-e6af2b8406fabbdfe4ffae8a6e5ce920.ctex"
+uid="uid://bra7v3326171"
+path="res://.godot/imported/idle_down_64x48.png-4565dfa0540fa73cf8fb28ec6476655a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Plyers/Ira_standing.png"
-dest_files=["res://.godot/imported/Ira_standing.png-e6af2b8406fabbdfe4ffae8a6e5ce920.ctex"]
+source_file="res://Assets/Plyers/Animations/idle_down_64x48.png"
+dest_files=["res://.godot/imported/idle_down_64x48.png-4565dfa0540fa73cf8fb28ec6476655a.ctex"]
 
 [params]
 
