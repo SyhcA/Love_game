@@ -224,7 +224,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Players" type="CharacterBody2D" unique_id=1106573404]
+[node name="Players" type="CharacterBody2D" unique_id=1106573404 groups=["Players"]]
 script = ExtResource("1_wkf0v")
 speed = 115.0
 
