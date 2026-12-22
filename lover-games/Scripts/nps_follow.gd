@@ -14,6 +14,7 @@ var last_direction: String = "down"
 var move_direction: Vector2 = Vector2.ZERO
 var pending_direction: Vector2 = Vector2.ZERO
 var pending_time: float = 0.0
+var is_talking: bool = false
 
 
 func _ready() -> void:
@@ -28,6 +29,11 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_talking:
+		velocity = Vector2.ZERO
+		play_idle()
+		move_and_slide()
+		return
 	if not is_instance_valid(player):
 		velocity = Vector2.ZERO
 		play_idle()
@@ -103,3 +109,23 @@ func play_idle() -> void:
 
 	if sprite.animation != animation:
 		sprite.play(animation)
+
+
+func interact() -> void:
+	if is_talking:
+		return
+	is_talking = true
+	velocity = Vector2.ZERO
+	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation("lover_right"):
+		sprite.play("lover_right")
+	else:
+		if sprite.sprite_frames != null and sprite.sprite_frames.has_animation("idle_right"):
+			sprite.play("idle_right")
+	var manager := get_tree().get_first_node_in_group("park_interaction_manager")
+	if manager != null:
+		manager.show_dialogue(["Здесь позже появится твой текст диалога."], self)
+
+
+func end_interaction() -> void:
+	is_talking = false
+	play_idle()
