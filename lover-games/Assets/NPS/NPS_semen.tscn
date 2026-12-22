@@ -11,7 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://cvpxge34815le" path="res://Assets/NPS/Animations/walk_up_128x48 (1).png" id="9_d7j3x"]
 [ext_resource type="Script" path="res://Scripts/interaction/interaction_area.gd" id="10_interaction"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pfdwa"]
+[sub_resource type="RectangleShape2D" id="RectangleShape_pfdwa"]
+size = Vector2(12, 10)
 
 [sub_resource type="CircleShape2D" id="TalkRange"]
 radius = 30.0
@@ -231,7 +232,7 @@ animations = [{
 script = ExtResource("1_lchg2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=979961777]
-shape = SubResource("TalkRange")
+shape = SubResource("RectangleShape_pfdwa")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=800535695]
 position = Vector2(1, -20)
@@ -246,4 +247,4 @@ prompt_text = "поговорить с NPC"
 
 [node name="TalkCollision" type="CollisionShape2D" parent="TalkArea"]
 position = Vector2(0, -15)
-shape = SubResource("RectangleShape2D_pfdwa")
+shape = SubResource("TalkRange")
