@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://da6pk2epxb821"]
 
 [ext_resource type="PackedScene" uid="uid://c5lwsdnr2alua" path="res://Assets/Plyers/players.tscn" id="1_uaa6d"]
+[ext_resource type="PackedScene" uid="uid://dlxm2l0bk8gtd" path="res://Assets/NPS/NPS_semen.tscn" id="2_d8276"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uaa6d"]
 
@@ -23,3 +24,6 @@ shape = SubResource("RectangleShape2D_uaa6d")
 position = Vector2(3.33786e-06, -9.999998)
 scale = Vector2(28, 41)
 texture = SubResource("PlaceholderTexture2D_8fspw")
+
+[node name="NPS_semen" parent="." unique_id=434297274 instance=ExtResource("2_d8276")]
+position = Vector2(42, 15)
