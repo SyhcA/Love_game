@@ -13,6 +13,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pfdwa"]
 
+[sub_resource type="CircleShape2D" id="TalkRange"]
+radius = 30.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_pe6wg"]
 atlas = ExtResource("2_82w0y")
 region = Rect2(0, 0, 32, 48)
@@ -228,7 +231,7 @@ animations = [{
 script = ExtResource("1_lchg2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=979961777]
-shape = SubResource("RectangleShape2D_pfdwa")
+shape = SubResource("TalkRange")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=800535695]
 position = Vector2(1, -20)
