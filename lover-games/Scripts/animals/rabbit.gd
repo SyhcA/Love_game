@@ -1,11 +1,8 @@
 extends Node2D
-## Заготовка поведения зайца. Когда будут готовы спрайты, добавь в AnimatedSprite2D
-## анимации "hop", "eat" и при желании "pet".
+## Заяц живёт своей жизнью: ест траву и периодически подпрыгивает.
+## Нажатие E рядом с ним передаёт взаимодействие NPC — заяц не начинает
+## собственный диалог и не меняет поведение.
 
-@export var dialogue_lines: Array[String] = [
-	"Зайчик осторожно посмотрел на тебя.",
-	"Кажется, ему понравилось поглаживание!"
-]
 @export var eat_duration: float = 3.5
 @export var hop_duration: float = 1.1
 
@@ -14,7 +11,6 @@ extends Node2D
 
 var state: String = "eat"
 var state_time: float = 0.0
-var is_being_petted: bool = false
 
 
 func _ready() -> void:
@@ -22,10 +18,6 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if is_being_petted:
-		visual.position.y = move_toward(visual.position.y, 0.0, delta * 20.0)
-		return
-
 	state_time += delta
 	if state == "eat":
 		visual.position.y = sin(Time.get_ticks_msec() * 0.004) * 0.6
@@ -46,16 +38,9 @@ func _set_state(next_state: String) -> void:
 
 
 func interact() -> void:
-	if is_being_petted:
+	var npc := get_tree().get_first_node_in_group("park_npcs")
+	if npc == null:
+		push_warning("Заяц: NPC из группы park_npcs не найден.")
 		return
-	is_being_petted = true
-	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation("pet"):
-		sprite.play("pet")
-	var manager := get_tree().get_first_node_in_group("park_interaction_manager")
-	if manager != null:
-		manager.show_dialogue(dialogue_lines, self)
-
-
-func end_interaction() -> void:
-	is_being_petted = false
-	_set_state("eat")
+	if npc.has_method("interact"):
+		npc.interact()
