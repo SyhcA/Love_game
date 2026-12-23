@@ -1,0 +1,93 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Plyers/players.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://Assets/NPS/NPS_semen.tscn" id="2_npc"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/rabbit.tscn" id="3_rabbit"]
+[ext_resource type="PackedScene" path="res://Scenes/Objects/ice_cream_pickup.tscn" id="4_ice"]
+[ext_resource type="Script" path="res://Scripts/interaction/park_interaction_manager.gd" id="5_manager"]
+
+[sub_resource type="RectangleShape2D" id="TreeCollision"]
+size = Vector2(22, 18)
+
+[node name="ParkLocation01" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Grass" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+color = Color(0.18, 0.65, 0.30, 1)
+
+[node name="MainPath" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 135, 95, 135, 140, 150, 260, 150, 310, 185, 400, 185, 470, 140, 640, 140, 640, 174, 480, 174, 415, 215, 300, 215, 245, 180, 130, 180, 88, 165, 0, 165)
+color = Color(0.79, 0.62, 0.43, 1)
+
+[node name="BranchPath" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(270, 180, 305, 180, 330, 250, 365, 290, 340, 305, 300, 260)
+color = Color(0.79, 0.62, 0.43, 1)
+
+[node name="PinkAtmosphere" type="Polygon2D" parent="."]
+z_index = 30
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+color = Color(1, 0.70, 0.84, 0.09)
+
+[node name="House" type="Node2D" parent="."]
+position = Vector2(75, 90)
+
+[node name="HouseBody" type="Polygon2D" parent="House"]
+polygon = PackedVector2Array(-28, -10, 28, -10, 28, 30, -28, 30)
+color = Color(0.70, 0.42, 0.31, 1)
+
+[node name="HouseRoof" type="Polygon2D" parent="House"]
+polygon = PackedVector2Array(-36, -10, 0, -38, 36, -10)
+color = Color(0.48, 0.25, 0.31, 1)
+
+[node name="HouseDoor" type="Polygon2D" parent="House"]
+polygon = PackedVector2Array(-6, 10, 6, 10, 6, 30, -6, 30)
+color = Color(0.34, 0.22, 0.18, 1)
+
+[node name="TreeA" type="StaticBody2D" parent="."]
+position = Vector2(220, 95)
+
+[node name="TreeCanopyA" type="Polygon2D" parent="TreeA"]
+polygon = PackedVector2Array(-18, -30, -8, -43, 12, -40, 24, -23, 18, -5, -4, 2, -21, -10)
+color = Color(0.10, 0.43, 0.22, 1)
+
+[node name="TreeTrunkA" type="Polygon2D" parent="TreeA"]
+polygon = PackedVector2Array(-5, -4, 5, -4, 5, 18, -5, 18)
+color = Color(0.43, 0.27, 0.18, 1)
+
+[node name="TreeCollisionA" type="CollisionShape2D" parent="TreeA"]
+position = Vector2(0, 10)
+shape = SubResource("TreeCollision")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(125, 178)
+
+[node name="NPS_semen" parent="." instance=ExtResource("2_npc")]
+position = Vector2(158, 178)
+
+[node name="Rabbit" parent="." instance=ExtResource("3_rabbit")]
+position = Vector2(330, 244)
+
+[node name="Bench" type="Node2D" parent="."]
+position = Vector2(490, 138)
+
+[node name="BenchSeat" type="Polygon2D" parent="Bench"]
+polygon = PackedVector2Array(-25, -5, 25, -5, 25, 3, -25, 3)
+color = Color(0.43, 0.24, 0.17, 1)
+
+[node name="BenchLegs" type="Polygon2D" parent="Bench"]
+polygon = PackedVector2Array(-21, 3, -15, 3, -15, 15, -21, 15, 15, 3, 21, 3, 21, 15, 15, 15)
+color = Color(0.31, 0.20, 0.16, 1)
+
+[node name="PistachioIceCream" parent="." instance=ExtResource("4_ice")]
+position = Vector2(477, 125)
+item_title = "Фисташковое мороженое"
+item_description = "Здесь будет описание и фотографии фисташкового мороженого."
+
+[node name="ChocolateIceCream" parent="." instance=ExtResource("4_ice")]
+position = Vector2(503, 125)
+item_title = "Шоколадное мороженое"
+item_description = "Здесь будет описание и фотографии шоколадного мороженого."
+
+[node name="ParkInteractionManager" type="CanvasLayer" parent="."]
+script = ExtResource("5_manager")
