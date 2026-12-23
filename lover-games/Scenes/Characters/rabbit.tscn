@@ -38,7 +38,7 @@ position = Vector2(0, -12)
 collision_layer = 0
 collision_mask = 1
 script = ExtResource("2")
-prompt_text = "погладить зайца"
+prompt_text = "поговорить с NPC"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
 shape = SubResource("RabbitRange")
