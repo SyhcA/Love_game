@@ -16,6 +16,20 @@ y_sort_enabled = true
 polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
 color = Color(0.18, 0.65, 0.30, 1)
 
+[node name="GroundTiles" type="TileMapLayer" parent="."]
+z_index = -10
+
+[node name="PathTiles" type="TileMapLayer" parent="."]
+z_index = -9
+
+[node name="DecorationBehind" type="Node2D" parent="."]
+y_sort_enabled = true
+z_index = -2
+
+[node name="DecorationFront" type="Node2D" parent="."]
+y_sort_enabled = true
+z_index = 2
+
 [node name="MainPath" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(0, 135, 95, 135, 140, 150, 260, 150, 310, 185, 400, 185, 470, 140, 640, 140, 640, 174, 480, 174, 415, 215, 300, 215, 245, 180, 130, 180, 88, 165, 0, 165)
 color = Color(0.79, 0.62, 0.43, 1)
