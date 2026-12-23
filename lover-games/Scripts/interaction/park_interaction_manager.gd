@@ -169,7 +169,6 @@ func _build_interface() -> void:
 	prompt_label.hide()
 
 	panel = PanelContainer.new()
-	_set_dialogue_layout()
 
 	dialogue_panel_style = StyleBoxFlat.new()
 	dialogue_panel_style.bg_color = Color(0.16, 0.12, 0.19, 0.96)
@@ -186,6 +185,7 @@ func _build_interface() -> void:
 	note_panel_style.shadow_size = 8
 	note_panel_style.set_content_margin_all(14)
 
+	_set_dialogue_layout()
 	panel.add_theme_stylebox_override("panel", dialogue_panel_style)
 	add_child(panel)
 	panel.hide()
