@@ -1,6 +1,6 @@
 extends CanvasLayer
-## Общий менеджер взаимодействий и простого интерфейса первой локации.
-## Клавиша взаимодействия — E. Все тексты можно заменить в инспекторе/скриптах.
+## Общий менеджер взаимодействий и интерфейса первой локации.
+## E запускает ближайшее взаимодействие, продвигает диалог или закрывает записку.
 
 var current_area: Area2D
 var active_dialogue_source: Node
@@ -13,7 +13,10 @@ var panel: PanelContainer
 var title_label: Label
 var body_label: RichTextLabel
 var photo: TextureRect
+var photo_placeholder: Label
 var hint_label: Label
+var dialogue_panel_style: StyleBoxFlat
+var note_panel_style: StyleBoxFlat
 
 
 func _ready() -> void:
@@ -79,26 +82,59 @@ func show_dialogue(lines: Array[String], source: Node = null) -> void:
 	dialogue_index = 0
 	active_dialogue_source = source
 	overlay_mode = "dialogue"
+
+	_set_dialogue_layout()
 	photo.hide()
+	photo_placeholder.hide()
 	title_label.text = "Диалог"
+	title_label.add_theme_color_override("font_color", Color("#ffd6e6"))
 	body_label.text = dialogue_lines[dialogue_index]
+	body_label.add_theme_color_override("default_color", Color("#fff8ee"))
 	hint_label.text = "E — продолжить"
+	hint_label.add_theme_color_override("font_color", Color("#e8bfd0"))
 	panel.show()
 	prompt_label.hide()
 
 
 func show_item_card(item_title: String, description: String, item_photo: Texture2D = null) -> void:
 	overlay_mode = "item"
-	title_label.text = item_title
-	body_label.text = description
+	_set_note_layout()
+
+	title_label.text = "Записка"
+	title_label.add_theme_color_override("font_color", Color("#684b39"))
+	body_label.text = item_title + "\n\n" + description
+	body_label.add_theme_color_override("default_color", Color("#49392e"))
+
 	if item_photo == null:
 		photo.hide()
+		photo_placeholder.show()
 	else:
 		photo.texture = item_photo
 		photo.show()
-	hint_label.text = "E — закрыть"
+		photo_placeholder.hide()
+
+	hint_label.text = "E — закрыть записку"
+	hint_label.add_theme_color_override("font_color", Color("#8a6b55"))
 	panel.show()
 	prompt_label.hide()
+
+
+func _set_dialogue_layout() -> void:
+	panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	panel.offset_left = 24
+	panel.offset_top = -132
+	panel.offset_right = -24
+	panel.offset_bottom = -16
+	panel.add_theme_stylebox_override("panel", dialogue_panel_style)
+
+
+func _set_note_layout() -> void:
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.offset_left = -190
+	panel.offset_top = -155
+	panel.offset_right = 190
+	panel.offset_bottom = 155
+	panel.add_theme_stylebox_override("panel", note_panel_style)
 
 
 func _advance_dialogue() -> void:
@@ -116,6 +152,7 @@ func _close_overlay() -> void:
 	if is_instance_valid(active_dialogue_source) and active_dialogue_source.has_method("end_interaction"):
 		active_dialogue_source.end_interaction()
 	active_dialogue_source = null
+	_set_dialogue_layout()
 
 
 func _build_interface() -> void:
@@ -132,35 +169,53 @@ func _build_interface() -> void:
 	prompt_label.hide()
 
 	panel = PanelContainer.new()
-	panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	panel.offset_left = 24
-	panel.offset_top = -132
-	panel.offset_right = -24
-	panel.offset_bottom = -16
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color(0.16, 0.12, 0.19, 0.96)
-	panel_style.border_color = Color("#f2c5d8")
-	panel_style.set_border_width_all(3)
-	panel_style.set_corner_radius_all(8)
-	panel.add_theme_stylebox_override("panel", panel_style)
+	_set_dialogue_layout()
+
+	dialogue_panel_style = StyleBoxFlat.new()
+	dialogue_panel_style.bg_color = Color(0.16, 0.12, 0.19, 0.96)
+	dialogue_panel_style.border_color = Color("#f2c5d8")
+	dialogue_panel_style.set_border_width_all(3)
+	dialogue_panel_style.set_corner_radius_all(8)
+
+	note_panel_style = StyleBoxFlat.new()
+	note_panel_style.bg_color = Color("#fff1d2")
+	note_panel_style.border_color = Color("#b9855c")
+	note_panel_style.set_border_width_all(3)
+	note_panel_style.set_corner_radius_all(4)
+	note_panel_style.shadow_color = Color(0, 0, 0, 0.28)
+	note_panel_style.shadow_size = 8
+	note_panel_style.set_content_margin_all(14)
+
+	panel.add_theme_stylebox_override("panel", dialogue_panel_style)
 	add_child(panel)
 	panel.hide()
 
 	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 6)
+	content.add_theme_constant_override("separation", 8)
 	panel.add_child(content)
 
 	title_label = Label.new()
-	title_label.add_theme_font_size_override("font_size", 18)
+	title_label.add_theme_font_size_override("font_size", 20)
 	title_label.add_theme_color_override("font_color", Color("#ffd6e6"))
+	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(title_label)
 
 	photo = TextureRect.new()
-	photo.custom_minimum_size = Vector2(112, 72)
+	photo.custom_minimum_size = Vector2(300, 120)
 	photo.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 	photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	content.add_child(photo)
 	photo.hide()
+
+	photo_placeholder = Label.new()
+	photo_placeholder.text = "МЕСТО ДЛЯ ФОТОГРАФИИ"
+	photo_placeholder.custom_minimum_size = Vector2(300, 120)
+	photo_placeholder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	photo_placeholder.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	photo_placeholder.add_theme_color_override("font_color", Color("#9b8067"))
+	photo_placeholder.add_theme_font_size_override("font_size", 12)
+	content.add_child(photo_placeholder)
+	photo_placeholder.hide()
 
 	body_label = RichTextLabel.new()
 	body_label.fit_content = true
