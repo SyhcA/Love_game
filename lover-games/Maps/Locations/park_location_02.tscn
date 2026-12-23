@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://Assets/Plyers/players.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://Assets/NPS/NPS_semen.tscn" id="2_npc"]
@@ -8,9 +8,6 @@
 
 [sub_resource type="RectangleShape2D" id="TreeCollision"]
 size = Vector2(24, 20)
-
-[sub_resource type="CircleShape2D" id="PondCollision"]
-radius = 25.0
 
 [node name="ParkLocation02" type="Node2D"]
 y_sort_enabled = true
